@@ -1,0 +1,37 @@
+[
+  {
+    "document_id": "a29dda8d-141a-467f-90ef-79b5e8bd41cb",
+    "evaluator_id": "3ecb78cb-e979-4c47-a06f-f31838c02400",
+    "criteria": {
+      "method": "L1",
+      "estimatedCost": 100,
+      "quotedAmount": 0,
+      "documentChecklist": {
+        "firmRegistration": true,
+        "panCard": true,
+        "gstCertificate": true,
+        "epfEsi": true,
+        "powerOfAttorney": true,
+        "tenderFee": true,
+        "emd": true
+      }
+    },
+    "scores": {
+      "documentVerification": 20,
+      "similarWork": 30,
+      "turnover": 20,
+      "bidCapacity": 20,
+      "equipmentManpower": 0,
+      "total": 90
+    },
+    "overall_score": 90,
+    "strengths": [],
+    "weaknesses": [
+      "Inadequate equipment or manpower"
+    ],
+    "recommendations": "Rejected at technical stage",
+    "ai_confidence": 0,
+    "status": "Rejected",
+    "timestamp": "2025-12-30T15:47:48.957743"
+  }
+]

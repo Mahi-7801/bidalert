@@ -1,0 +1,71 @@
+[
+    {
+        "timestamp": "2025-12-19 11:26:31",
+        "event_type": "VENDOR_SELECTION",
+        "vendor_name": "mahi",
+        "score": 61,
+        "status": "SELECTED",
+        "report_data": {
+            "evaluationTable": [
+                {
+                    "document": "Training Certificate",
+                    "extractedData": "–",
+                    "status": "X"
+                },
+                {
+                    "document": "Shops & Establishment",
+                    "extractedData": "Document found (773 chars)",
+                    "status": "✔"
+                },
+                {
+                    "document": "MSME Certificate",
+                    "extractedData": "MSME document found (UDYAM format not detected)",
+                    "status": "✔"
+                },
+                {
+                    "document": "Turnover Certificate",
+                    "extractedData": "–",
+                    "status": "X"
+                },
+                {
+                    "document": "Turnover Certificate",
+                    "extractedData": "–",
+                    "status": "X"
+                },
+                {
+                    "document": "GST Certificate",
+                    "extractedData": "36AAGCE2995K1Z4",
+                    "status": "✔"
+                },
+                {
+                    "document": "Balance Sheet",
+                    "extractedData": "–",
+                    "status": "X"
+                }
+            ],
+            "finalStatus": "SELECTED",
+            "remarks": "Vendor mahi has submitted all mandatory documents and meets eligibility criteria. Documents verified: Balance Sheet, Turnover Certificate, Shops & Establishment, Training Certificate, MSME Certificate, GST Certificate.",
+            "report": {
+                "selected": {
+                    "vendorName": "mahi",
+                    "justification": "All mandatory documents submitted and validated",
+                    "strengths": [
+                        "Submitted 8 documents",
+                        "All mandatory documents present: GST Certificate",
+                        "All mandatory documents valid"
+                    ]
+                }
+            },
+            "score": 61,
+            "scoreBreakdown": [
+                "✅ Eligibility: +30 (Mandatory docs)",
+                "📄 Document Quantity: +15 (3 valid docs)",
+                "📋 Variety: +12 (6 types)",
+                "⭐ Quality: +4 (3 high-quality)"
+            ],
+            "maxScore": 100,
+            "isBestVendor": true,
+            "bestVendorJustification": "Selected as BEST VENDOR with score 61/100. Reasons: ✅ Eligibility: +30 (Mandatory docs); 📄 Document Quantity: +15 (3 valid docs); 📋 Variety: +12 (6 types); ⭐ Quality: +4 (3 high-quality). This vendor demonstrates: 100% eligibility compliance, highest requirement satisfaction, and lowest risk level among all bidders."
+        }
+    }
+]

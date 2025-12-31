@@ -1,0 +1,92 @@
+// Add this import at the top of Compare.tsx (around line 10)
+// import { compareVendorsWithPython } from '@/services/pythonBackendService';
+
+// Replace the entire handleCompare function (starting at line 209) with this:
+
+const handleCompare = async () => {
+  if (selectedBids.length === 0) {
+    alert('Please select at least one bid to compare');
+    return;
+  }
+
+  setLoading(true);
+  setError(null);
+
+  try {
+    console.log('🚀 Using Python backend for PDF comparison...');
+    
+    // Check if Python backend is running
+    const backendCheck = await fetch('http://localhost:8011/').catch(() => null);
+    if (!backendCheck || !backendCheck.ok) {
+      throw new Error('Python backend is not running. Please start it with: python backend_api.py');
+    }
+    
+    // Collect all files from all vendors
+    const formData = new FormData();
+    let totalFiles = 0;
+    
+    for (const vendor of selectedBids) {
+      console.log(`📁 Processing vendor: ${vendor.vendorName}`);
+      
+      for (const file of vendor.files) {
+        try {
+          // Download file from storage
+          const { data: blob, error } = await insforge.storage
+            .from('bid-documents')
+            .download(file.file_key);
+
+          if (error) {
+            console.error(`Error downloading ${file.filename}:`, error);
+            continue;
+          }
+
+          // Create File object with vendor name prefix
+          const fileObj = new File(
+            [blob],
+            `${vendor.vendorName}_${file.filename}`,
+            { type: blob.type || 'application/pdf' }
+          );
+          
+          formData.append('files', fileObj);
+          totalFiles++;
+          console.log(`  ✅ Added: ${vendor.vendorName}_${file.filename}`);
+          
+        } catch (err: any) {
+          console.error(`Error processing ${file.filename}:`, err);
+        }
+      }
+    }
+    
+    if (totalFiles === 0) {
+      throw new Error('No files could be processed');
+    }
+    
+    console.log(`📤 Sending ${totalFiles} files to Python backend...`);
+    
+    // Call Python backend
+    const response = await fetch('http://localhost:8011/api/compare-vendors', {
+      method: 'POST',
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({ detail: 'Unknown error' }));
+      throw new Error(errorData.detail || `Backend error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    
+    console.log('✅ Received comparison results:', data);
+    console.log(`📊 Summary: ${data.summary.selected} selected, ${data.summary.notSelected} rejected`);
+    
+    // Set results
+    setComparisonResult(data.results);
+
+  } catch (err: any) {
+    console.error('❌ Comparison error:', err);
+    setError(err.message);
+    alert(`Error: ${err.message}`);
+  } finally {
+    setLoading(false);
+  }
+};

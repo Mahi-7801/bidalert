@@ -1,0 +1,8 @@
+# MySQL Database Configuration Template
+# Copy this to .env and update with your actual credentials
+
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_USER=root
+MYSQL_PASSWORD=scraper-dashboard12@#!
+MYSQL_DATABASE=tender_ease

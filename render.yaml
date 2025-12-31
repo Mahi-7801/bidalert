@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: tenderease-backend
+    env: docker
+    region: singapore
+    plan: free
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: OPENROUTER_API_KEY
+        generate: true
+      - key: GROQ_API_KEY
+        generate: true
+      # Database Configuration (Required for persistence)
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: 3306
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: MYSQL_DATABASE
+        value: tender_ease
